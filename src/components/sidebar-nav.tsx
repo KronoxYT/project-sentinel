@@ -14,7 +14,7 @@ const navItems = [
 ];
 
 const bottomNavItems = [
-    { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
+    { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export function SidebarNav({ showHeader = true }: { showHeader?: boolean }) {
