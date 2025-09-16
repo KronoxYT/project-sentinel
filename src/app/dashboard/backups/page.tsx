@@ -83,9 +83,6 @@ export default function BackupsPage() {
                     <span title={format(backup.timestamp, 'PPP p')}>
                       <TimeAgo date={backup.timestamp} />
                     </span>
-                    <span className="text-xs text-muted-foreground">
-                      <TimeAgo date={backup.timestamp} />
-                    </span>
                   </div>
                 </TableCell>
                 <TableCell>{getStatusBadge(backup.status)}</TableCell>
