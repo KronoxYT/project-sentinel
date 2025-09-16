@@ -33,18 +33,16 @@ export function DashboardHeader() {
 
   const getBreadcrumb = () => {
     const segments = pathname.split('/').filter(Boolean);
-    const breadcrumbPath = ['dashboard'];
-
+    if (segments.length <= 1) {
+      return <BreadcrumbItem><BreadcrumbPage>Overview</BreadcrumbPage></BreadcrumbItem>;
+    }
+    
     return segments.map((segment, index) => {
         if (segment === 'dashboard' && index === 0) {
-            if (segments.length === 1) {
-                return <BreadcrumbItem key="overview"><BreadcrumbPage>Overview</BreadcrumbPage></BreadcrumbItem>;
-            }
             return null;
         }
 
-        breadcrumbPath.push(segment);
-        const href = `/${breadcrumbPath.join('/')}`;
+        const href = `/${segments.slice(0, index + 1).join('/')}`;
         const name = segment.charAt(0).toUpperCase() + segment.slice(1);
         const isLast = index === segments.length - 1;
 

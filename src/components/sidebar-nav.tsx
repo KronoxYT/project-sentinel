@@ -7,14 +7,14 @@ import { Badge } from './ui/badge';
 
 const navItems = [
     { href: '/dashboard', icon: Home, label: 'Overview' },
-    { href: '/dashboard/projects', icon: FolderKanban, label: 'Projects' },
-    { href: '/dashboard/logs', icon: FileText, label: 'Activity Logs' },
-    { href: '/dashboard/commands', icon: Terminal, label: 'Commands' },
-    { href: '/dashboard/backups', icon: HardDrive, label: 'Backups' },
+    { href: '/projects', icon: FolderKanban, label: 'Projects' },
+    { href: '/logs', icon: FileText, label: 'Activity Logs' },
+    { href: '/commands', icon: Terminal, label: 'Commands' },
+    { href: '/backups', icon: HardDrive, label: 'Backups' },
 ];
 
 const bottomNavItems = [
-    { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
+    { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export function SidebarNav() {
