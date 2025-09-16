@@ -20,7 +20,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { CreateProjectDialog } from '@/components/create-project-dialog';
 import { TimeAgo } from '@/components/ui/time-ago';
-import { format } from 'date-fns';
 import { Locale } from '@/i18n-config';
 import { getDictionary } from '@/lib/get-dictionary';
 

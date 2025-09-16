@@ -13,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { ActivityLog } from '@/lib/data';
 import { Button } from './ui/button';
 import { Bot, Loader2, AlertTriangle, Sparkles } from 'lucide-react';
-import { analyzeLogs } from '@/app/dashboard/logs/actions';
+import { analyzeLogs } from '@/app/[lang]/dashboard/logs/actions';
 import {
   AlertDialog,
   AlertDialogAction,
