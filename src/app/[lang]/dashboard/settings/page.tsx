@@ -14,8 +14,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDictionary } from '@/lib/get-dictionary';
 import { Locale } from '@/i18n-config';
 
-export default async function SettingsPage({ params: { lang } }: { params: { lang: Locale }}) {
-  const dictionary = await getDictionary(lang);
+export default async function SettingsPage({ params }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(params.lang);
   const t = dictionary.settingsPage;
   const common = dictionary.common;
 

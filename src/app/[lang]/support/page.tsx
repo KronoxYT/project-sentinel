@@ -19,8 +19,8 @@ import { LifeBuoy, Book, Mail } from 'lucide-react';
 import { getDictionary } from '@/lib/get-dictionary';
 import { Locale } from '@/i18n-config';
 
-export default async function SupportPage({ params: { lang } }: { params: { lang: Locale }}) {
-  const dictionary = await getDictionary(lang);
+export default async function SupportPage({ params }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(params.lang);
   const t = dictionary.supportPage;
 
   const faqs = [

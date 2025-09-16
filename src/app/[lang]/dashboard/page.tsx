@@ -23,10 +23,10 @@ import { TimeAgo } from '@/components/ui/time-ago';
 import { Locale } from '@/i18n-config';
 import { getDictionary } from '@/lib/get-dictionary';
 
-export default async function Dashboard({ params: { lang } }: { params: { lang: Locale }}) {
+export default async function Dashboard({ params }: { params: { lang: Locale }}) {
   const anomaliesCount = activityLogs.filter(log => log.isAnomaly).length;
   const recentProjects = projects.slice(0, 5);
-  const dictionary = await getDictionary(lang);
+  const dictionary = await getDictionary(params.lang);
   const t = dictionary.dashboard;
   const common = dictionary.common;
 
@@ -83,7 +83,7 @@ export default async function Dashboard({ params: { lang } }: { params: { lang: 
                 </CardDescription>
             </div>
             <div className="ml-auto flex items-center gap-2">
-                <Link href={`/${lang}/dashboard/projects`}>
+                <Link href={`/${params.lang}/dashboard/projects`}>
                     <Button
                         size="sm"
                         variant="outline"

@@ -29,8 +29,8 @@ import { TimeAgo } from '@/components/ui/time-ago';
 import { getDictionary } from '@/lib/get-dictionary';
 import { Locale } from '@/i18n-config';
 
-export default async function ProjectsPage({ params: { lang } }: { params: { lang: Locale }}) {
-  const dictionary = await getDictionary(lang);
+export default async function ProjectsPage({ params }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(params.lang);
   const t = dictionary.projectsPage;
   const common = dictionary.common;
 

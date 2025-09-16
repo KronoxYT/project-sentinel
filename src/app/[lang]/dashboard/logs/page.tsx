@@ -3,7 +3,7 @@ import { LogsView } from '@/components/logs-view';
 import { getDictionary } from '@/lib/get-dictionary';
 import { Locale } from '@/i18n-config';
 
-export default async function LogsPage({ params: { lang } }: { params: { lang: Locale }}) {
-  const dictionary = await getDictionary(lang);
+export default async function LogsPage({ params }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(params.lang);
   return <LogsView logs={activityLogs} dictionary={dictionary} />;
 }
