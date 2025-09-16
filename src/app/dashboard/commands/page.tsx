@@ -20,7 +20,8 @@ export default function CommandsPage() {
     e.preventDefault();
     if (!inputValue.trim() || isProcessing) return;
 
-    const command = inputValue.trim();
+    const commandInput = inputValue.trim();
+    const command = commandInput.toLowerCase();
     
     if (command === 'clear') {
       setHistory([]);
@@ -41,10 +42,10 @@ export default function CommandsPage() {
         output = 'All systems nominal.';
       }
       else {
-        output = `Command not found: \`${command}\`. Type 'help' for a list of commands.`;
+        output = `Command not found: \`${commandInput}\`. Type 'help' for a list of commands.`;
       }
 
-      setHistory((prev) => [...prev, { command, output }]);
+      setHistory((prev) => [...prev, { command: commandInput, output }]);
       setInputValue('');
       setIsProcessing(false);
     }, 500);
