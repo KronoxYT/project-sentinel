@@ -25,7 +25,7 @@ import {
 import { backups } from '@/lib/data';
 import { format } from 'date-fns';
 import { MoreHorizontal, HardDrive } from 'lucide-react';
-import { TimeAgo } from '@/components/time-ago';
+import { TimeAgo } from '@/components/ui/time-ago';
 
 export default function BackupsPage() {
   const getStatusBadge = (status: 'Completed' | 'In Progress' | 'Failed') => {
@@ -84,7 +84,7 @@ export default function BackupsPage() {
                       <TimeAgo date={backup.timestamp} />
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {format(backup.timestamp, 'PPP')}
+                      <TimeAgo date={backup.timestamp} />
                     </span>
                   </div>
                 </TableCell>

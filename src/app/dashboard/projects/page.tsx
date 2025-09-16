@@ -26,6 +26,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { CreateProjectDialog } from '@/components/create-project-dialog';
 import { format } from 'date-fns';
+import { TimeAgo } from '@/components/ui/time-ago';
 
 export default function ProjectsPage() {
   return (
@@ -68,7 +69,7 @@ export default function ProjectsPage() {
                 </TableCell>
                 <TableCell className="hidden md:table-cell">{project.template}</TableCell>
                 <TableCell className="hidden md:table-cell">
-                  {format(project.lastBackup, 'PPP p')}
+                  <TimeAgo date={project.lastBackup} />
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
