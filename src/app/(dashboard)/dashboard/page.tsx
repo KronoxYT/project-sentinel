@@ -19,7 +19,7 @@ import { ArrowUpRight, Bot, FolderKanban, GitBranch, Users } from 'lucide-react'
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { CreateProjectDialog } from '@/components/create-project-dialog';
-import { formatDistanceToNow } from 'date-fns';
+import { TimeAgo } from '@/components/time-ago';
 
 export default function Dashboard() {
   const anomaliesCount = activityLogs.filter(log => log.isAnomaly).length;
@@ -119,7 +119,7 @@ export default function Dashboard() {
                       {project.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">{formatDistanceToNow(project.lastBackup, { addSuffix: true })}</TableCell>
+                  <TableCell className="hidden md:table-cell"><TimeAgo date={project.lastBackup} /></TableCell>
                   <TableCell className="text-right">
                     <Button variant="outline" size="sm">
                       Manage
