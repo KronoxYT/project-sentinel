@@ -14,7 +14,7 @@ import { ActivityLog } from '@/lib/data';
 import { formatDistanceToNow } from 'date-fns';
 import { Button } from './ui/button';
 import { Bot, Loader2, AlertTriangle, Sparkles } from 'lucide-react';
-import { analyzeLogs } from '@/app/(app)/logs/actions';
+import { analyzeLogs } from '@/app/dashboard/logs/actions';
 import {
   AlertDialog,
   AlertDialogAction,

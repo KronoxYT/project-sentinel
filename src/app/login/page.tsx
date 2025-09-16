@@ -4,17 +4,25 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ShieldCheck } from 'lucide-react';
+import { Loader2, ShieldCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
 
 export default function LoginPage() {
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = () => {
+    setIsLoading(true);
     // In a real application, you'd have authentication logic here.
     // For this prototype, we'll just navigate to the dashboard.
-    router.push('/dashboard');
+    startTransition(() => {
+      router.push('/dashboard');
+    });
   };
+
+  const isDisabled = isLoading || isPending;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -31,10 +39,11 @@ export default function LoginPage() {
             <div className="space-y-4">
                 <div className="space-y-2">
                 <Label htmlFor="master-key">Master Security Key</Label>
-                <Input id="master-key" type="password" placeholder="••••••••••••" required />
+                <Input id="master-key" type="password" placeholder="••••••••••••" required disabled={isDisabled} />
                 </div>
-                <Button type="submit" className="w-full">
-                Authenticate
+                <Button type="submit" className="w-full" disabled={isDisabled}>
+                  {isDisabled && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Authenticate
                 </Button>
             </div>
             </form>

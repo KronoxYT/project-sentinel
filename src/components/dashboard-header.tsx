@@ -31,7 +31,7 @@ export function DashboardHeader() {
   const avatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
   const [isSheetOpen, setSheetOpen] = React.useState(false);
 
-  const getBreadcrumb = () => {
+  const breadcrumb = React.useMemo(() => {
     const segments = pathname.split('/').filter(p => p && p !== 'dashboard');
     
     if (segments.length === 0) {
@@ -58,7 +58,7 @@ export function DashboardHeader() {
             </React.Fragment>
         )
     });
-  };
+  }, [pathname]);
 
   return (
     <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
@@ -93,7 +93,7 @@ export function DashboardHeader() {
                         <Link href="/dashboard">Dashboard</Link>
                     </BreadcrumbLink>
                 </BreadcrumbItem>
-                {getBreadcrumb()}
+                {breadcrumb}
             </BreadcrumbList>
         </Breadcrumb>
       </div>
@@ -111,7 +111,7 @@ export function DashboardHeader() {
         </form>
         <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
-            <span className="sr-only">Toggle notifications</span>
+            <span className="sr-only">¿Funciona?</span>
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -127,7 +127,7 @@ export function DashboardHeader() {
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
-              <Link href="#">Profile</Link>
+              <Link href="/profile">Profile</Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link href="/settings">Settings</Link>
