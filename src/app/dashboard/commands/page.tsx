@@ -20,8 +20,15 @@ export default function CommandsPage() {
     e.preventDefault();
     if (!inputValue.trim() || isProcessing) return;
 
-    setIsProcessing(true);
     const command = inputValue.trim();
+    
+    if (command === 'clear') {
+      setHistory([]);
+      setInputValue('');
+      return;
+    }
+
+    setIsProcessing(true);
 
     // Simulate command processing
     setTimeout(() => {
@@ -32,11 +39,6 @@ export default function CommandsPage() {
         output = 'Listing projects...\n- Sentinel-UI\n- MCP-Core-API\n- Data-Processor';
       } else if (command === 'check status') {
         output = 'All systems nominal.';
-      } else if (command === 'clear') {
-        setHistory([]);
-        setInputValue('');
-        setIsProcessing(false);
-        return;
       }
       else {
         output = `Command not found: \`${command}\`. Type 'help' for a list of commands.`;
