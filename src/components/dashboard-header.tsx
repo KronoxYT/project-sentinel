@@ -133,7 +133,7 @@ export function DashboardHeader() {
               <Link href="/settings">Settings</Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <Link href="#">Support</Link>
+              <Link href="/support">Support</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
