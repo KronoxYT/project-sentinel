@@ -1,3 +1,6 @@
+'use client';
+
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -15,6 +18,19 @@ import { Textarea } from '@/components/ui/textarea';
 
 export default function ProfilePage() {
     const avatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+    const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+    const handleAvatarChangeClick = () => {
+        fileInputRef.current?.click();
+    };
+
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            console.log('File selected:', file.name);
+            // Here you would typically upload the file and update the user's avatar URL.
+        }
+    };
 
     return (
         <div className="space-y-6">
@@ -36,29 +52,36 @@ export default function ProfilePage() {
                             {avatar && <AvatarImage src={avatar.imageUrl.replace('/40/40', '/80/80')} alt="User Avatar" />}
                             <AvatarFallback>U</AvatarFallback>
                         </Avatar>
-                        <Button>Change</Button>
+                        <Button onClick={handleAvatarChangeClick}>Change</Button>
+                        <input
+                            type="file"
+                            ref={fileInputRef}
+                            onChange={handleFileChange}
+                            className="hidden"
+                            accept="image/png, image/jpeg, image/gif"
+                        />
                     </div>
                 </CardContent>
             </Card>
 
             <Card>
-                <CardHeader>
-                    <CardTitle>Display Name</CardTitle>
-                    <CardDescription>
-                        Please enter your full name, or a display name you are comfortable with.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <form className="space-y-4">
+                <form>
+                    <CardHeader>
+                        <CardTitle>Display Name</CardTitle>
+                        <CardDescription>
+                            Please enter your full name, or a display name you are comfortable with.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
                         <div className="space-y-2">
                             <Label htmlFor="displayName">Name</Label>
                             <Input id="displayName" defaultValue="Sentinel User" />
                         </div>
-                    </form>
-                </CardContent>
-                <CardFooter className="border-t px-6 py-4">
-                    <Button>Save</Button>
-                </CardFooter>
+                    </CardContent>
+                    <CardFooter className="border-t px-6 py-4">
+                        <Button>Save</Button>
+                    </CardFooter>
+                </form>
             </Card>
             
             <Card>
