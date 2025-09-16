@@ -19,11 +19,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { Bell, CircleUser, Home, Menu, Package2, Search, Users } from 'lucide-react';
+import { Bell, Menu, Search } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { SidebarNav } from './sidebar-nav';
 
@@ -74,7 +73,10 @@ export function DashboardHeader() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="flex flex-col p-0">
-            <SidebarNav isMobile={true} />
+          <SheetHeader className="p-4 border-b">
+              <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
+          </SheetHeader>
+          <SidebarNav showHeader={true} />
         </SheetContent>
       </Sheet>
 
