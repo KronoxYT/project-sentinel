@@ -1,5 +1,5 @@
 'use client';
-
+import * as React from 'react';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -39,7 +39,14 @@ export function DashboardHeader() {
     return segments.slice(1).map((segment, index) => {
         const path = `/${segments.slice(0, index + 2).join('/')}`;
         const isLast = index === segments.length - 2;
-        const name = segment.charAt(0).toUpperCase() + segment.slice(1);
+        let name = segment.charAt(0).toUpperCase() + segment.slice(1);
+        if (name === 'Dashboard' && segments.length > 1 && index === 0) {
+          return null;
+        }
+        if (name === 'Dashboard' && segments.length === 1) {
+          name = 'Overview'
+        }
+        
         return (
             <React.Fragment key={path}>
                 <BreadcrumbItem>
@@ -54,7 +61,7 @@ export function DashboardHeader() {
                 {!isLast && <BreadcrumbSeparator />}
             </React.Fragment>
         )
-    });
+    }).filter(Boolean);
   };
 
   return (
