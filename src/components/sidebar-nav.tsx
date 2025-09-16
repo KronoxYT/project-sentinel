@@ -8,7 +8,7 @@ import { Badge } from './ui/badge';
 const navItems = [
     { href: '/dashboard', icon: Home, label: 'Overview' },
     { href: '/dashboard/projects', icon: FolderKanban, label: 'Projects' },
-    { href: '/dashboard/logs', icon: FileText, label: 'Activity Logs', badge: 2 },
+    { href: '/dashboard/logs', icon: FileText, label: 'Activity Logs' },
     { href: '/dashboard/commands', icon: Terminal, label: 'Commands' },
     { href: '/dashboard/backups', icon: HardDrive, label: 'Backups' },
 ];
@@ -17,30 +17,24 @@ const bottomNavItems = [
     { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
 ];
 
-interface SidebarNavProps {
-    showHeader?: boolean;
-}
-
-export function SidebarNav({ showHeader = true }: SidebarNavProps) {
+export function SidebarNav() {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
-    if (href === '/dashboard' && pathname !== '/dashboard') {
-        return false;
+    if (href === '/dashboard') {
+        return pathname === '/dashboard';
     }
     return pathname.startsWith(href);
   };
 
   return (
     <div className="flex h-full max-h-screen flex-col gap-2">
-      {showHeader && (
-        <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-            <Link href="/" className="flex items-center gap-2 font-semibold font-headline">
-            <ShieldCheck className="h-6 w-6 text-primary" />
-            <span className="">Project Sentinel</span>
-            </Link>
-        </div>
-      )}
+      <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+          <Link href="/dashboard" className="flex items-center gap-2 font-semibold font-headline">
+          <ShieldCheck className="h-6 w-6 text-primary" />
+          <span className="">Project Sentinel</span>
+          </Link>
+      </div>
       <div className="flex-1">
         <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
             {navItems.map(item => (
@@ -51,7 +45,9 @@ export function SidebarNav({ showHeader = true }: SidebarNavProps) {
                 >
                     <item.icon className="h-4 w-4" />
                     {item.label}
-                    {item.badge && <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">{item.badge}</Badge>}
+                    {item.label === 'Activity Logs' && (
+                        <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">2</Badge>
+                    )}
                 </Link>
             ))}
         </nav>

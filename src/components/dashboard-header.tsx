@@ -18,8 +18,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Bell, Menu, Search } from 'lucide-react';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import { Bell, Menu, Search, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -29,43 +29,45 @@ import { SidebarNav } from './sidebar-nav';
 export function DashboardHeader() {
   const pathname = usePathname();
   const avatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+  const [isSheetOpen, setSheetOpen] = React.useState(false);
 
   const getBreadcrumb = () => {
     const segments = pathname.split('/').filter(Boolean);
-    if (segments.length === 1 && segments[0] === 'dashboard') {
-      return <BreadcrumbPage>Overview</BreadcrumbPage>;
-    }
-    return segments.slice(1).map((segment, index) => {
-        const path = `/${segments.slice(0, index + 2).join('/')}`;
-        const isLast = index === segments.length - 2;
-        let name = segment.charAt(0).toUpperCase() + segment.slice(1);
-        if (name === 'Dashboard' && segments.length > 1 && index === 0) {
-          return null;
+    const breadcrumbPath = ['dashboard'];
+
+    return segments.map((segment, index) => {
+        if (segment === 'dashboard' && index === 0) {
+            if (segments.length === 1) {
+                return <BreadcrumbItem key="overview"><BreadcrumbPage>Overview</BreadcrumbPage></BreadcrumbItem>;
+            }
+            return null;
         }
-        if (name === 'Dashboard' && segments.length === 1) {
-          name = 'Overview'
-        }
-        
+
+        breadcrumbPath.push(segment);
+        const href = `/${breadcrumbPath.join('/')}`;
+        const name = segment.charAt(0).toUpperCase() + segment.slice(1);
+        const isLast = index === segments.length - 1;
+
         return (
-            <React.Fragment key={path}>
+            <React.Fragment key={href}>
+                <BreadcrumbSeparator />
                 <BreadcrumbItem>
                     {isLast ? (
                         <BreadcrumbPage>{name}</BreadcrumbPage>
                     ) : (
                         <BreadcrumbLink asChild>
-                            <Link href={path}>{name}</Link>
+                            <Link href={href}>{name}</Link>
                         </BreadcrumbLink>
                     )}
                 </BreadcrumbItem>
-                {!isLast && <BreadcrumbSeparator />}
             </React.Fragment>
         )
-    }).filter(Boolean);
+    });
   };
 
   return (
     <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
-      <Sheet>
+      <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
         <SheetTrigger asChild>
           <Button variant="outline" size="icon" className="shrink-0 md:hidden">
             <Menu className="h-5 w-5" />
@@ -73,10 +75,18 @@ export function DashboardHeader() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="flex flex-col p-0">
-          <SheetHeader className="p-4 border-b">
-              <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
-          </SheetHeader>
-          <SidebarNav showHeader={true} />
+            <SheetHeader className="border-b p-4">
+              <Link href="/dashboard" className="flex items-center gap-2 font-semibold" onClick={() => setSheetOpen(false)}>
+                <ShieldCheck className="h-6 w-6 text-primary" />
+                <SheetTitle>Project Sentinel</SheetTitle>
+              </Link>
+              <SheetDescription className="sr-only">
+                Main navigation menu.
+              </SheetDescription>
+            </SheetHeader>
+          <div onClick={() => setSheetOpen(false)}>
+            <SidebarNav />
+          </div>
         </SheetContent>
       </Sheet>
 
@@ -88,7 +98,6 @@ export function DashboardHeader() {
                         <Link href="/dashboard">Dashboard</Link>
                     </BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator />
                 {getBreadcrumb()}
             </BreadcrumbList>
         </Breadcrumb>
@@ -125,7 +134,7 @@ export function DashboardHeader() {
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuItem>Support</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem asChild>
               <Link href="/login">Logout</Link>
             </DropdownMenuItem>
           </DropdownMenuContent>

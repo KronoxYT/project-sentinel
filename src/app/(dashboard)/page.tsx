@@ -78,7 +78,7 @@ export default function Dashboard() {
                 </CardDescription>
             </div>
             <div className="ml-auto flex items-center gap-2">
-                <Link href="/dashboard/projects">
+                <Link href="/projects">
                     <Button
                         size="sm"
                         variant="outline"
