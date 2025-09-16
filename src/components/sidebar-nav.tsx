@@ -17,7 +17,11 @@ const bottomNavItems = [
     { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
 ];
 
-export function SidebarNav() {
+interface SidebarNavProps {
+    isMobile?: boolean;
+}
+
+export function SidebarNav({ isMobile = false }: SidebarNavProps) {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
