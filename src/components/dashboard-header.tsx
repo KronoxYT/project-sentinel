@@ -32,17 +32,14 @@ export function DashboardHeader() {
   const [isSheetOpen, setSheetOpen] = React.useState(false);
 
   const getBreadcrumb = () => {
-    const segments = pathname.split('/').filter(Boolean);
-    if (segments.length <= 1) {
+    const segments = pathname.split('/').filter(p => p && p !== 'dashboard');
+    
+    if (segments.length === 0) {
       return <BreadcrumbItem><BreadcrumbPage>Overview</BreadcrumbPage></BreadcrumbItem>;
     }
     
     return segments.map((segment, index) => {
-        if (segment === 'dashboard' && index === 0) {
-            return null;
-        }
-
-        const href = `/${segments.slice(0, index + 1).join('/')}`;
+        const href = `/dashboard/${segments.slice(0, index + 1).join('/')}`;
         const name = segment.charAt(0).toUpperCase() + segment.slice(1);
         const isLast = index === segments.length - 1;
 
@@ -83,7 +80,7 @@ export function DashboardHeader() {
               </SheetDescription>
             </SheetHeader>
           <div onClick={() => setSheetOpen(false)}>
-            <SidebarNav />
+            <SidebarNav showHeader={false} />
           </div>
         </SheetContent>
       </Sheet>

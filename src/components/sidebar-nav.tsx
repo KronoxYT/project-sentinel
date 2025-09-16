@@ -7,17 +7,17 @@ import { Badge } from './ui/badge';
 
 const navItems = [
     { href: '/dashboard', icon: Home, label: 'Overview' },
-    { href: '/projects', icon: FolderKanban, label: 'Projects' },
-    { href: '/logs', icon: FileText, label: 'Activity Logs' },
-    { href: '/commands', icon: Terminal, label: 'Commands' },
-    { href: '/backups', icon: HardDrive, label: 'Backups' },
+    { href: '/dashboard/projects', icon: FolderKanban, label: 'Projects' },
+    { href: '/dashboard/logs', icon: FileText, label: 'Activity Logs' },
+    { href: '/dashboard/commands', icon: Terminal, label: 'Commands' },
+    { href: '/dashboard/backups', icon: HardDrive, label: 'Backups' },
 ];
 
 const bottomNavItems = [
-    { href: '/settings', icon: Settings, label: 'Settings' },
+    { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
 ];
 
-export function SidebarNav() {
+export function SidebarNav({ showHeader = true }: { showHeader?: boolean }) {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
@@ -29,12 +29,14 @@ export function SidebarNav() {
 
   return (
     <div className="flex h-full max-h-screen flex-col gap-2">
-      <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-          <Link href="/dashboard" className="flex items-center gap-2 font-semibold font-headline">
-          <ShieldCheck className="h-6 w-6 text-primary" />
-          <span className="">Project Sentinel</span>
-          </Link>
-      </div>
+      {showHeader && (
+          <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+              <Link href="/dashboard" className="flex items-center gap-2 font-semibold font-headline">
+              <ShieldCheck className="h-6 w-6 text-primary" />
+              <span className="">Project Sentinel</span>
+              </Link>
+          </div>
+      )}
       <div className="flex-1">
         <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
             {navItems.map(item => (
