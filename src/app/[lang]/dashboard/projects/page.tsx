@@ -25,31 +25,36 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { CreateProjectDialog } from '@/components/create-project-dialog';
-import { format } from 'date-fns';
 import { TimeAgo } from '@/components/ui/time-ago';
+import { getDictionary } from '@/lib/get-dictionary';
+import { Locale } from '@/i18n-config';
 
-export default function ProjectsPage() {
+export default async function ProjectsPage({ params: { lang } }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(lang);
+  const t = dictionary.projectsPage;
+  const common = dictionary.common;
+
   return (
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
             <div>
-                <CardTitle>All Projects</CardTitle>
-                <CardDescription>A list of all your development projects.</CardDescription>
+                <CardTitle>{t.title}</CardTitle>
+                <CardDescription>{t.description}</CardDescription>
             </div>
-            <CreateProjectDialog />
+            <CreateProjectDialog dictionary={dictionary} />
         </div>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Project</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="hidden md:table-cell">Template</TableHead>
-              <TableHead className="hidden md:table-cell">Last Backup</TableHead>
+              <TableHead>{t.projectColumn}</TableHead>
+              <TableHead>{common.status}</TableHead>
+              <TableHead className="hidden md:table-cell">{dictionary.dashboard.template}</TableHead>
+              <TableHead className="hidden md:table-cell">{dictionary.dashboard.lastBackup}</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{common.actions}</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -64,7 +69,7 @@ export default function ProjectsPage() {
                 </TableCell>
                 <TableCell>
                   <Badge variant={project.status === 'Active' ? 'default' : 'secondary'} className={project.status === 'Active' ? 'bg-green-600/20 text-green-400 border-green-600/20' : ''}>
-                    {project.status}
+                    {project.status === 'Active' ? common.active : project.status === 'Archived' ? common.archived : common.maintenance}
                   </Badge>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">{project.template}</TableCell>
@@ -80,11 +85,11 @@ export default function ProjectsPage() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>Manage</DropdownMenuItem>
-                      <DropdownMenuItem>Backup Now</DropdownMenuItem>
-                      <DropdownMenuItem>Archive</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive hover:!text-destructive-foreground hover:!bg-destructive">Delete</DropdownMenuItem>
+                      <DropdownMenuLabel>{t.actions.label}</DropdownMenuLabel>
+                      <DropdownMenuItem>{t.actions.manage}</DropdownMenuItem>
+                      <DropdownMenuItem>{t.actions.backupNow}</DropdownMenuItem>
+                      <DropdownMenuItem>{t.actions.archive}</DropdownMenuItem>
+                      <DropdownMenuItem className="text-destructive hover:!text-destructive-foreground hover:!bg-destructive">{t.actions.delete}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>

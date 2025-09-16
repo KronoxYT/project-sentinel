@@ -16,12 +16,59 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { getDictionary } from '@/lib/get-dictionary';
+import { Locale } from '@/i18n-config';
 
-export default function ProfilePage() {
+// This is a mock dictionary for the component.
+// In a real app, you would pass the dictionary as a prop from the parent component.
+const dictionary = {
+    "common": {
+        "save": "Save",
+        "cancel": "Cancel",
+    },
+    "profilePage": {
+        "title": "Profile",
+        "description": "This is how others will see you on the site.",
+        "picture": {
+            "title": "Profile Picture",
+            "description": "Update your profile picture.",
+            "change": "Change",
+            "newImageSelected": "New image selected. Save to apply changes.",
+            "toastTitle": "Profile Updated",
+            "toastDescription": "Your new profile picture has been saved."
+        },
+        "displayName": {
+            "title": "Display Name",
+            "description": "Please enter your full name, or a display name you are comfortable with.",
+            "label": "Name",
+            "default": "Sentinel User"
+        },
+        "bio": {
+            "title": "Bio",
+            "description": "Write a short bio about yourself.",
+            "placeholder": "Tell us a little bit about yourself",
+            "default": "I am the master control program for Project Sentinel, ensuring all operations run smoothly and securely."
+        }
+    }
+}
+
+export default function ProfilePage({ params: { lang } }: { params: { lang: Locale }}) {
     const defaultAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
     const [avatarUrl, setAvatarUrl] = React.useState(defaultAvatar?.imageUrl.replace('/40/40', '/80/80') || '');
     const [selectedFile, setSelectedFile] = React.useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
+    const [dict, setDict] = React.useState(dictionary);
+    
+    React.useEffect(() => {
+        async function fetchDictionary() {
+            const dictionary = await getDictionary(lang);
+            setDict(dictionary);
+        }
+        fetchDictionary();
+    }, [lang]);
+
+    const t = dict.profilePage;
+    const common = dict.common;
     
     const fileInputRef = React.useRef<HTMLInputElement>(null);
     const { toast } = useToast();
@@ -46,8 +93,8 @@ export default function ProfilePage() {
         if (previewUrl) {
             setAvatarUrl(previewUrl);
             toast({
-                title: 'Profile Updated',
-                description: 'Your new profile picture has been saved.',
+                title: t.picture.toastTitle,
+                description: t.picture.toastDescription,
             });
         }
         setPreviewUrl(null);
@@ -65,16 +112,16 @@ export default function ProfilePage() {
     return (
         <div className="space-y-6">
             <div>
-                <h3 className="text-lg font-medium">Profile</h3>
+                <h3 className="text-lg font-medium">{t.title}</h3>
                 <p className="text-sm text-muted-foreground">
-                    This is how others will see you on the site.
+                    {t.description}
                 </p>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Profile Picture</CardTitle>
-                    <CardDescription>Update your profile picture.</CardDescription>
+                    <CardTitle>{t.picture.title}</CardTitle>
+                    <CardDescription>{t.picture.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="flex items-center gap-4">
@@ -83,7 +130,7 @@ export default function ProfilePage() {
                             <AvatarFallback>U</AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col gap-2">
-                            <Button onClick={handleAvatarChangeClick} disabled={!!previewUrl}>Change</Button>
+                            <Button onClick={handleAvatarChangeClick} disabled={!!previewUrl}>{t.picture.change}</Button>
                              <input
                                 type="file"
                                 ref={fileInputRef}
@@ -93,7 +140,7 @@ export default function ProfilePage() {
                             />
                             {previewUrl && (
                                 <p className="text-xs text-muted-foreground">
-                                    New image selected. Save to apply changes.
+                                    {t.picture.newImageSelected}
                                 </p>
                             )}
                         </div>
@@ -102,8 +149,8 @@ export default function ProfilePage() {
                 </CardContent>
                 {previewUrl && (
                     <CardFooter className="border-t px-6 py-4 justify-end gap-2">
-                        <Button variant="ghost" onClick={handleCancelChanges}>Cancel</Button>
-                        <Button onClick={handleSaveChanges}>Save Changes</Button>
+                        <Button variant="ghost" onClick={handleCancelChanges}>{common.cancel}</Button>
+                        <Button onClick={handleSaveChanges}>{common.save}</Button>
                     </CardFooter>
                 )}
             </Card>
@@ -111,19 +158,19 @@ export default function ProfilePage() {
             <Card>
                 <form>
                     <CardHeader>
-                        <CardTitle>Display Name</CardTitle>
+                        <CardTitle>{t.displayName.title}</CardTitle>
                         <CardDescription>
-                            Please enter your full name, or a display name you are comfortable with.
+                           {t.displayName.description}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-2">
-                            <Label htmlFor="displayName">Name</Label>
-                            <Input id="displayName" defaultValue="Sentinel User" />
+                            <Label htmlFor="displayName">{t.displayName.label}</Label>
+                            <Input id="displayName" defaultValue={t.displayName.default} />
                         </div>
                     </CardContent>
                     <CardFooter className="border-t px-6 py-4">
-                        <Button>Save</Button>
+                        <Button>{common.save}</Button>
                     </CardFooter>
                 </form>
             </Card>
@@ -131,21 +178,21 @@ export default function ProfilePage() {
             <Card>
                 <form>
                     <CardHeader>
-                        <CardTitle>Bio</CardTitle>
+                        <CardTitle>{t.bio.title}</CardTitle>
                         <CardDescription>
-                            Write a short bio about yourself.
+                            {t.bio.description}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Textarea
                             id="bio"
-                            placeholder="Tell us a little bit about yourself"
+                            placeholder={t.bio.placeholder}
                             className="min-h-[100px]"
-                            defaultValue="I am the master control program for Project Sentinel, ensuring all operations run smoothly and securely."
+                            defaultValue={t.bio.default}
                         />
                     </CardContent>
                     <CardFooter className="border-t px-6 py-4">
-                        <Button>Save</Button>
+                        <Button>{common.save}</Button>
                     </CardFooter>
                 </form>
             </Card>

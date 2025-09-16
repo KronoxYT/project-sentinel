@@ -23,19 +23,24 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { backups } from '@/lib/data';
-import { format } from 'date-fns';
 import { MoreHorizontal, HardDrive } from 'lucide-react';
 import { TimeAgo } from '@/components/ui/time-ago';
+import { getDictionary } from '@/lib/get-dictionary';
+import { Locale } from '@/i18n-config';
 
-export default function BackupsPage() {
+export default async function BackupsPage({ params: { lang } }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(lang);
+  const t = dictionary.backupsPage;
+  const common = dictionary.common;
+
   const getStatusBadge = (status: 'Completed' | 'In Progress' | 'Failed') => {
     switch (status) {
       case 'Completed':
-        return <Badge variant="secondary" className="bg-green-600/20 text-green-400 border-green-600/20">{status}</Badge>;
+        return <Badge variant="secondary" className="bg-green-600/20 text-green-400 border-green-600/20">{common.completed}</Badge>;
       case 'In Progress':
-        return <Badge variant="outline" className="text-primary border-primary/50">{status}</Badge>;
+        return <Badge variant="outline" className="text-primary border-primary/50">{common.inProgress}</Badge>;
       case 'Failed':
-        return <Badge variant="destructive">{status}</Badge>;
+        return <Badge variant="destructive">{common.failed}</Badge>;
     }
   };
 
@@ -46,26 +51,26 @@ export default function BackupsPage() {
             <div>
                 <CardTitle className="flex items-center gap-2">
                     <HardDrive className="h-6 w-6" />
-                    Backup History
+                    {t.title}
                 </CardTitle>
                 <CardDescription>
-                    Review and manage all project backups.
+                    {t.description}
                 </CardDescription>
             </div>
-            <Button>Create Backup</Button>
+            <Button>{t.createBackup}</Button>
         </div>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Project</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="hidden md:table-cell">Size</TableHead>
-              <TableHead className="hidden md:table-cell">Version</TableHead>
+              <TableHead>{t.projectColumn}</TableHead>
+              <TableHead>{t.dateColumn}</TableHead>
+              <TableHead>{common.status}</TableHead>
+              <TableHead className="hidden md:table-cell">{t.sizeColumn}</TableHead>
+              <TableHead className="hidden md:table-cell">{t.versionColumn}</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{common.actions}</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -79,11 +84,7 @@ export default function BackupsPage() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <div className="flex flex-col">
-                    <span title={format(backup.timestamp, 'PPP p')}>
-                      <TimeAgo date={backup.timestamp} />
-                    </span>
-                  </div>
+                    <TimeAgo date={backup.timestamp} />
                 </TableCell>
                 <TableCell>{getStatusBadge(backup.status)}</TableCell>
                 <TableCell className="hidden md:table-cell">{backup.size}</TableCell>
@@ -97,11 +98,11 @@ export default function BackupsPage() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>Restore from this version</DropdownMenuItem>
-                      <DropdownMenuItem>Download</DropdownMenuItem>
+                      <DropdownMenuLabel>{t.actions.label}</DropdownMenuLabel>
+                      <DropdownMenuItem>{t.actions.restore}</DropdownMenuItem>
+                      <DropdownMenuItem>{t.actions.download}</DropdownMenuItem>
                       <DropdownMenuItem className="text-destructive hover:!text-destructive-foreground hover:!bg-destructive">
-                        Delete Backup
+                        {t.actions.delete}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

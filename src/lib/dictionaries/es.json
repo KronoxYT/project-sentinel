@@ -1,0 +1,235 @@
+
+{
+    "common": {
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "delete": "Eliminar",
+        "create": "Crear",
+        "viewAll": "Ver todo",
+        "actions": "Acciones",
+        "status": "Estado",
+        "active": "Activo",
+        "archived": "Archivado",
+        "maintenance": "Mantenimiento",
+        "success": "Éxito",
+        "failure": "Fallo",
+        "pending": "Pendiente",
+        "completed": "Completado",
+        "inProgress": "En progreso",
+        "failed": "Fallido",
+        "overview": "Resumen"
+    },
+    "login": {
+        "pageTitle": "Proyecto Sentinel",
+        "title": "Proyecto Sentinel",
+        "description": "Ingresa tu clave maestra para acceder al MCP",
+        "formLabel": "Clave Maestra de Seguridad",
+        "formPlaceholder": "••••••••••••",
+        "buttonText": "Autenticar",
+        "footerText": "Todas las actividades son registradas y monitoreadas."
+    },
+    "dashboard": {
+        "totalProjects": "Proyectos Totales",
+        "projectsSinceLastMonth": "+2 desde el mes pasado",
+        "activeRepositories": "Repositorios Activos",
+        "syncedWithGitHub": "Sincronizado con GitHub",
+        "anomaliesDetected": "Anomalías Detectadas",
+        "inLast24h": "En las últimas 24 horas",
+        "activeSessions": "Sesiones Activas",
+        "fromAuthorizedDevice": "Desde 1 dispositivo autorizado",
+        "projectsTitle": "Proyectos",
+        "projectsDescription": "Gestiona tus proyectos y sus configuraciones.",
+        "projectName": "Nombre del Proyecto",
+        "template": "Plantilla",
+        "lastBackup": "Última Copia",
+        "manageButton": "Gestionar"
+    },
+    "sidebar": {
+        "title": "Proyecto Sentinel",
+        "projects": "Proyectos",
+        "activityLogs": "Registros de Actividad",
+        "commands": "Comandos",
+        "backups": "Copias de Seguridad",
+        "support": "Soporte",
+        "settings": "Configuración"
+    },
+    "header": {
+        "toggleNav": "Alternar menú de navegación",
+        "dashboard": "Panel",
+        "searchPlaceholder": "Buscar proyectos, comandos...",
+        "notifications": "Notificaciones",
+        "userMenu": {
+            "label": "Mi Cuenta",
+            "profile": "Perfil",
+            "settings": "Configuración",
+            "support": "Soporte",
+            "logout": "Cerrar Sesión"
+        }
+    },
+    "createProjectDialog": {
+        "title": "Crear Nuevo Proyecto",
+        "description": "Crea un nuevo proyecto a partir de una plantilla predefinida.",
+        "projectNameLabel": "Nombre del Proyecto",
+        "projectNameDefault": "Nuevo-Proyecto-Genial",
+        "templateLabel": "Plantilla",
+        "templatePlaceholder": "Selecciona una plantilla",
+        "templates": {
+            "react": "React (Vite + TS)",
+            "node": "Node.js (Express + TS)",
+            "python": "Python (FastAPI)",
+            "other": "Otro (Vacío)"
+        },
+        "button": "Crear Proyecto",
+        "buttonShort": "Crear Proyecto",
+        "toastTitle": "Creación de Proyecto Iniciada",
+        "toastDescription": "Tu nuevo proyecto \"{projectName}\" está siendo creado."
+    },
+    "projectsPage": {
+        "title": "Todos los Proyectos",
+        "description": "Una lista de todos tus proyectos de desarrollo.",
+        "projectColumn": "Proyecto",
+        "actions": {
+            "label": "Acciones",
+            "manage": "Gestionar",
+            "backupNow": "Hacer Copia Ahora",
+            "archive": "Archivar",
+            "delete": "Eliminar"
+        }
+    },
+    "logsPage": {
+        "title": "Registros de Actividad",
+        "description": "Un resumen de todas las actividades del sistema y del usuario.",
+        "analyzeButton": "Analizar Registros",
+        "analyzingButton": "Analizando...",
+        "timestampColumn": "Fecha",
+        "userColumn": "Usuario",
+        "actionColumn": "Acción",
+        "analysisReport": {
+            "title": "Informe de Análisis de Registros",
+            "description": "Análisis de registros de actividad del sistema con IA.",
+            "errorDescription": "Ocurrió un error durante el análisis.",
+            "summary": "Resumen",
+            "detectedAnomalies": "Anomalías Detectadas ({count})",
+            "noAnomalies": "No se detectaron nuevas anomalías.",
+            "close": "Cerrar"
+        },
+        "toast": {
+            "completeTitle": "Análisis Completo",
+            "completeDescription": "Se encontraron {count} anomalías potenciales.",
+            "failedTitle": "Análisis Fallido"
+        }
+    },
+    "commandsPage": {
+        "title": "Interfaz de Comandos",
+        "description": "Ejecuta comandos del sistema directamente. Escribe `help` para ver la lista de comandos.",
+        "placeholder": "Introduce un comando...",
+        "execute": "Ejecutar",
+        "helpOutput": "Comandos disponibles: \n- `list projects` \n- `check status` \n- `clear`",
+        "listProjectsOutput": "Listando proyectos...\n- Sentinel-UI\n- MCP-Core-API\n- Data-Processor",
+        "checkStatusOutput": "Todos los sistemas funcionan correctamente.",
+        "notFound": "Comando no encontrado: `{command}`. Escribe 'help' para ver la lista de comandos."
+    },
+    "backupsPage": {
+        "title": "Historial de Copias de Seguridad",
+        "description": "Revisa y gestiona todas las copias de seguridad de tus proyectos.",
+        "createBackup": "Crear Copia",
+        "projectColumn": "Proyecto",
+        "dateColumn": "Fecha",
+        "sizeColumn": "Tamaño",
+        "versionColumn": "Versión",
+        "actions": {
+            "label": "Acciones",
+            "restore": "Restaurar desde esta versión",
+            "download": "Descargar",
+            "delete": "Eliminar Copia"
+        }
+    },
+    "profilePage": {
+        "title": "Perfil",
+        "description": "Así es como te verán los demás en el sitio.",
+        "picture": {
+            "title": "Foto de Perfil",
+            "description": "Actualiza tu foto de perfil.",
+            "change": "Cambiar",
+            "newImageSelected": "Nueva imagen seleccionada. Guarda para aplicar los cambios.",
+            "toastTitle": "Perfil Actualizado",
+            "toastDescription": "Tu nueva foto de perfil ha sido guardada."
+        },
+        "displayName": {
+            "title": "Nombre de Usuario",
+            "description": "Por favor, introduce tu nombre completo o un nombre con el que te sientas cómodo.",
+            "label": "Nombre",
+            "default": "Usuario Sentinel"
+        },
+        "bio": {
+            "title": "Biografía",
+            "description": "Escribe una breve biografía sobre ti.",
+            "placeholder": "Cuéntanos un poco sobre ti",
+            "default": "Soy el programa de control maestro para el Proyecto Sentinel, asegurando que todas las operaciones se ejecuten de forma fluida y segura."
+        }
+    },
+    "settingsPage": {
+        "title": "Configuración",
+        "description": "Gestiona la configuración de tu cuenta y los servicios conectados.",
+        "tabs": {
+            "general": "General",
+            "security": "Seguridad",
+            "integrations": "Integraciones"
+        },
+        "email": {
+            "title": "Correo Electrónico",
+            "description": "Gestiona la dirección de correo electrónico de tu cuenta.",
+            "label": "Correo",
+            "default": "usuario@sentinel.com"
+        },
+        "password": {
+            "title": "Cambiar Contraseña",
+            "description": "Actualiza tu clave de seguridad maestra.",
+            "currentLabel": "Contraseña Actual",
+            "newLabel": "Nueva Contraseña",
+            "confirmLabel": "Confirmar Nueva Contraseña",
+            "button": "Actualizar Contraseña"
+        },
+        "dangerZone": {
+            "title": "Zona de Peligro",
+            "description": "Estas acciones son irreversibles. Por favor, ten cuidado.",
+            "deleteAccountText": "Elimina tu cuenta y todos los datos asociados.",
+            "deleteAccountButton": "Eliminar Cuenta"
+        },
+        "integrations": {
+            "title": "Conexiones",
+            "description": "Gestiona tus servicios e integraciones conectadas.",
+            "wip": "(Las conexiones están actualmente en construcción)"
+        }
+    },
+    "supportPage": {
+        "title": "Soporte",
+        "description": "Obtén ayuda y encuentra respuestas a tus preguntas.",
+        "faq": {
+            "title": "Preguntas Frecuentes",
+            "description": "Encuentra respuestas rápidas a preguntas comunes.",
+            "q1": "¿Cómo creo un nuevo proyecto?",
+            "a1": "Puedes crear un nuevo proyecto desde el panel principal o la página de proyectos haciendo clic en el botón \"Crear Proyecto\". Esto abrirá un diálogo donde puedes nombrar tu proyecto y seleccionar una plantilla.",
+            "q2": "¿Cómo analizo los registros de actividad?",
+            "a2": "Navega a la página \"Registros de Actividad\". Verás una lista de todas las actividades recientes. Haz clic en el botón \"Analizar Registros\" para que el asistente de IA busque anomalías y proporcione un informe.",
+            "q3": "¿Puedo restaurar un proyecto desde una copia de seguridad?",
+            "a3": "Sí. Ve a la página de \"Copias de Seguridad\", busca la versión de la copia que quieres restaurar, haz clic en el menú de acciones (tres puntos) y selecciona \"Restaurar desde esta versión\". Ten en cuenta que esto sobrescribirá el estado actual de tu proyecto.",
+            "q4": "¿Qué comandos están disponibles en la interfaz de comandos?",
+            "a4": "Puedes escribir `help` en la interfaz de comandos en la página de \"Comandos\" para obtener una lista de todos los comandos disponibles. Esto incluye operaciones para listar proyectos, verificar el estado del sistema y más."
+        },
+        "contact": {
+            "title": "Contactar a Soporte",
+            "description": "¿No encuentras tu respuesta? Contáctanos directamente.",
+            "subjectLabel": "Asunto",
+            "subjectPlaceholder": "Ej: Problema con copia de seguridad",
+            "messageLabel": "Mensaje",
+            "messagePlaceholder": "Por favor, describe tu problema en detalle...",
+            "button": "Enviar Mensaje"
+        },
+        "docs": {
+            "title": "Documentación",
+            "description": "Navega por nuestra documentación detallada para obtener información más profunda.",
+            "button": "Ir a la Documentación"
+        }
+    }
+}

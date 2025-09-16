@@ -11,43 +11,49 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { getDictionary } from '@/lib/get-dictionary';
+import { Locale } from '@/i18n-config';
 
-export default function SettingsPage() {
+export default async function SettingsPage({ params: { lang } }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(lang);
+  const t = dictionary.settingsPage;
+  const common = dictionary.common;
+
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-medium">Settings</h3>
+        <h3 className="text-lg font-medium">{t.title}</h3>
         <p className="text-sm text-muted-foreground">
-          Manage your account settings and connected services.
+          {t.description}
         </p>
       </div>
       <Separator />
       <Tabs defaultValue="general" className="space-y-6">
         <TabsList>
-          <TabsTrigger value="general">General</TabsTrigger>
-          <TabsTrigger value="security">Security</TabsTrigger>
-          <TabsTrigger value="integrations">Integrations</TabsTrigger>
+          <TabsTrigger value="general">{t.tabs.general}</TabsTrigger>
+          <TabsTrigger value="security">{t.tabs.security}</TabsTrigger>
+          <TabsTrigger value="integrations">{t.tabs.integrations}</TabsTrigger>
         </TabsList>
         
         {/* General Settings */}
         <TabsContent value="general">
           <Card>
             <CardHeader>
-              <CardTitle>Email</CardTitle>
+              <CardTitle>{t.email.title}</CardTitle>
               <CardDescription>
-                Manage your account's email address.
+                {t.email.description}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" defaultValue="user@sentinel.com" />
+                  <Label htmlFor="email">{t.email.label}</Label>
+                  <Input id="email" type="email" defaultValue={t.email.default} />
                 </div>
               </form>
             </CardContent>
             <CardFooter className="border-t px-6 py-4">
-              <Button>Save</Button>
+              <Button>{common.save}</Button>
             </CardFooter>
           </Card>
         </TabsContent>
@@ -57,44 +63,44 @@ export default function SettingsPage() {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Change Password</CardTitle>
+                <CardTitle>{t.password.title}</CardTitle>
                 <CardDescription>
-                  Update your master security key.
+                  {t.password.description}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="current-password">Current Password</Label>
+                    <Label htmlFor="current-password">{t.password.currentLabel}</Label>
                     <Input id="current-password" type="password" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="new-password">New Password</Label>
+                    <Label htmlFor="new-password">{t.password.newLabel}</Label>
                     <Input id="new-password" type="password" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="confirm-password">Confirm New Password</Label>
+                    <Label htmlFor="confirm-password">{t.password.confirmLabel}</Label>
                     <Input id="confirm-password" type="password" />
                   </div>
                 </form>
               </CardContent>
               <CardFooter className="border-t px-6 py-4">
-                <Button>Update Password</Button>
+                <Button>{t.password.button}</Button>
               </CardFooter>
             </Card>
 
             <Card className="border-destructive">
               <CardHeader>
-                <CardTitle className="text-destructive">Danger Zone</CardTitle>
+                <CardTitle className="text-destructive">{t.dangerZone.title}</CardTitle>
                 <CardDescription>
-                  These actions are irreversible. Please be certain.
+                  {t.dangerZone.description}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">
-                  Delete your account and all associated data.
+                  {t.dangerZone.deleteAccountText}
                 </p>
-                <Button variant="destructive">Delete Account</Button>
+                <Button variant="destructive">{t.dangerZone.deleteAccountButton}</Button>
               </CardContent>
             </Card>
           </div>
@@ -104,14 +110,14 @@ export default function SettingsPage() {
         <TabsContent value="integrations">
           <Card>
             <CardHeader>
-              <CardTitle>Connections</CardTitle>
+              <CardTitle>{t.integrations.title}</CardTitle>
               <CardDescription>
-                Manage your connected services and integrations.
+                {t.integrations.description}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
-                (Connections are currently under construction)
+                {t.integrations.wip}
               </p>
             </CardContent>
           </Card>

@@ -5,16 +5,41 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Terminal, ChevronRight } from 'lucide-react';
+import { getDictionary } from '@/lib/get-dictionary';
+import { Locale } from '@/i18n-config';
 
 interface CommandHistory {
   command: string;
   output: string;
 }
 
-export default function CommandsPage() {
+// This is a mock dictionary for the component.
+// In a real app, you would pass the dictionary as a prop from the parent component.
+const dictionary = {
+    "commandsPage": {
+        "title": "Command Interface",
+        "description": "Execute system commands directly. Type `help` for a list of available commands.",
+        "placeholder": "Enter command...",
+        "execute": "Execute",
+        "helpOutput": "Available commands: \n- `list projects` \n- `check status` \n- `clear`",
+        "listProjectsOutput": "Listing projects...\n- Sentinel-UI\n- MCP-Core-API\n- Data-Processor",
+        "checkStatusOutput": "All systems nominal.",
+        "notFound": "Command not found: `{command}`. Type 'help' for a list of commands."
+    }
+}
+
+export default function CommandsPage({ params: { lang } }: { params: { lang: Locale } }) {
   const [inputValue, setInputValue] = useState('');
   const [history, setHistory] = useState<CommandHistory[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [dict, setDict] = useState(dictionary);
+
+  useState(async () => {
+    const dictionary = await getDictionary(lang);
+    setDict(dictionary);
+  });
+  const t = dict.commandsPage;
+
 
   const handleCommandSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,14 +60,14 @@ export default function CommandsPage() {
     setTimeout(() => {
       let output = ``;
       if (command === 'help') {
-        output = 'Available commands: \n- `list projects` \n- `check status` \n- `clear`';
+        output = t.helpOutput;
       } else if (command === 'list projects') {
-        output = 'Listing projects...\n- Sentinel-UI\n- MCP-Core-API\n- Data-Processor';
+        output = t.listProjectsOutput;
       } else if (command === 'check status') {
-        output = 'All systems nominal.';
+        output = t.checkStatusOutput;
       }
       else {
-        output = `Command not found: \`${commandInput}\`. Type 'help' for a list of commands.`;
+        output = t.notFound.replace('{command}', commandInput);
       }
 
       setHistory((prev) => [...prev, { command: commandInput, output }]);
@@ -55,10 +80,10 @@ export default function CommandsPage() {
     <Card className="w-full h-full flex flex-col">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Terminal /> Command Interface
+          <Terminal /> {t.title}
         </CardTitle>
         <CardDescription>
-          Execute system commands directly. Type `help` for a list of available commands.
+          {t.description}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col gap-4">
@@ -89,13 +114,13 @@ export default function CommandsPage() {
             <Input
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Enter command..."
+              placeholder={t.placeholder}
               className="pl-10 font-mono"
               autoFocus
               disabled={isProcessing}
             />
             <Button type="submit" className="absolute right-1 top-1/2 -translate-y-1/2 h-8" disabled={isProcessing}>
-              Execute
+              {t.execute}
             </Button>
           </div>
         </form>

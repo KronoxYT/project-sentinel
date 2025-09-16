@@ -16,28 +16,29 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { LifeBuoy, Book, Mail } from 'lucide-react';
+import { getDictionary } from '@/lib/get-dictionary';
+import { Locale } from '@/i18n-config';
 
-export default function SupportPage() {
+export default async function SupportPage({ params: { lang } }: { params: { lang: Locale }}) {
+  const dictionary = await getDictionary(lang);
+  const t = dictionary.supportPage;
+
   const faqs = [
     {
-      question: 'How do I create a new project?',
-      answer:
-        'You can create a new project from the main dashboard or the projects page by clicking the "Create Project" button. This will open a dialog where you can name your project and select a template.',
+      question: t.faq.q1,
+      answer: t.faq.a1,
     },
     {
-      question: 'How do I analyze activity logs?',
-      answer:
-        'Navigate to the "Activity Logs" page. You will see a list of all recent activities. Click the "Analyze Logs" button to have the AI assistant scan for anomalies and provide a report.',
+      question: t.faq.q2,
+      answer: t.faq.a2,
     },
     {
-      question: 'Can I restore a project from a backup?',
-      answer:
-        'Yes. Go to the "Backups" page, find the backup version you want to restore, click the actions menu (three dots), and select "Restore from this version". Be aware that this will overwrite the current state of your project.',
+      question: t.faq.q3,
+      answer: t.faq.a3,
     },
     {
-      question: 'What commands are available in the command interface?',
-      answer:
-        'You can type `help` in the command interface on the "Commands" page to get a list of all available commands. This typically includes operations for listing projects, checking system status, and more.',
+      question: t.faq.q4,
+      answer: t.faq.a4,
     },
   ];
 
@@ -46,9 +47,9 @@ export default function SupportPage() {
       <div className="flex items-center gap-4">
         <LifeBuoy className="h-8 w-8 text-primary" />
         <div>
-          <h1 className="text-3xl font-bold">Support</h1>
+          <h1 className="text-3xl font-bold">{t.title}</h1>
           <p className="text-muted-foreground">
-            Get help and find answers to your questions.
+            {t.description}
           </p>
         </div>
       </div>
@@ -57,9 +58,9 @@ export default function SupportPage() {
         {/* FAQ Section */}
         <Card>
           <CardHeader>
-            <CardTitle>Frequently Asked Questions</CardTitle>
+            <CardTitle>{t.faq.title}</CardTitle>
             <CardDescription>
-              Find quick answers to common questions.
+              {t.faq.description}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -80,27 +81,27 @@ export default function SupportPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Mail className="h-5 w-5" />
-                Contact Support
+                {t.contact.title}
               </CardTitle>
               <CardDescription>
-                Can't find your answer? Reach out to us directly.
+                {t.contact.description}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="subject">Subject</Label>
-                  <Input id="subject" placeholder="e.g., Issue with project backup" />
+                  <Label htmlFor="subject">{t.contact.subjectLabel}</Label>
+                  <Input id="subject" placeholder={t.contact.subjectPlaceholder} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
+                  <Label htmlFor="message">{t.contact.messageLabel}</Label>
                   <Textarea
                     id="message"
-                    placeholder="Please describe your issue in detail..."
+                    placeholder={t.contact.messagePlaceholder}
                     className="min-h-[120px]"
                   />
                 </div>
-                <Button className="w-full">Send Message</Button>
+                <Button className="w-full">{t.contact.button}</Button>
               </form>
             </CardContent>
           </Card>
@@ -110,15 +111,15 @@ export default function SupportPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Book className="h-5 w-5" />
-                Documentation
+                {t.docs.title}
               </CardTitle>
               <CardDescription>
-                Browse our detailed documentation for in-depth information.
+                {t.docs.description}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Button variant="outline" className="w-full">
-                Go to Documentation
+                {t.docs.button}
               </Button>
             </CardContent>
           </Card>

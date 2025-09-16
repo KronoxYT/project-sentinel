@@ -1,0 +1,235 @@
+
+{
+    "common": {
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "create": "Create",
+        "viewAll": "View All",
+        "actions": "Actions",
+        "status": "Status",
+        "active": "Active",
+        "archived": "Archived",
+        "maintenance": "Maintenance",
+        "success": "Success",
+        "failure": "Failure",
+        "pending": "Pending",
+        "completed": "Completed",
+        "inProgress": "In Progress",
+        "failed": "Failed",
+        "overview": "Overview"
+    },
+    "login": {
+        "pageTitle": "Project Sentinel",
+        "title": "Project Sentinel",
+        "description": "Enter your master key to access the MCP",
+        "formLabel": "Master Security Key",
+        "formPlaceholder": "••••••••••••",
+        "buttonText": "Authenticate",
+        "footerText": "All activities are logged and monitored."
+    },
+    "dashboard": {
+        "totalProjects": "Total Projects",
+        "projectsSinceLastMonth": "+2 since last month",
+        "activeRepositories": "Active Repositories",
+        "syncedWithGitHub": "Synced with GitHub",
+        "anomaliesDetected": "Anomalies Detected",
+        "inLast24h": "In the last 24 hours",
+        "activeSessions": "Active Sessions",
+        "fromAuthorizedDevice": "From 1 authorized device",
+        "projectsTitle": "Projects",
+        "projectsDescription": "Manage your projects and their configurations.",
+        "projectName": "Project Name",
+        "template": "Template",
+        "lastBackup": "Last Backup",
+        "manageButton": "Manage"
+    },
+    "sidebar": {
+        "title": "Project Sentinel",
+        "projects": "Projects",
+        "activityLogs": "Activity Logs",
+        "commands": "Commands",
+        "backups": "Backups",
+        "support": "Support",
+        "settings": "Settings"
+    },
+    "header": {
+        "toggleNav": "Toggle navigation menu",
+        "dashboard": "Dashboard",
+        "searchPlaceholder": "Search projects, commands...",
+        "notifications": "Notifications",
+        "userMenu": {
+            "label": "My Account",
+            "profile": "Profile",
+            "settings": "Settings",
+            "support": "Support",
+            "logout": "Logout"
+        }
+    },
+    "createProjectDialog": {
+        "title": "Create New Project",
+        "description": "Create a new project from a pre-defined template.",
+        "projectNameLabel": "Project Name",
+        "projectNameDefault": "New-Awesome-Project",
+        "templateLabel": "Template",
+        "templatePlaceholder": "Select a template",
+        "templates": {
+            "react": "React (Vite + TS)",
+            "node": "Node.js (Express + TS)",
+            "python": "Python (FastAPI)",
+            "other": "Other (Empty)"
+        },
+        "button": "Create Project",
+        "buttonShort": "Create Project",
+        "toastTitle": "Project Creation Initialized",
+        "toastDescription": "Your new project \"{projectName}\" is being created."
+    },
+    "projectsPage": {
+        "title": "All Projects",
+        "description": "A list of all your development projects.",
+        "projectColumn": "Project",
+        "actions": {
+            "label": "Actions",
+            "manage": "Manage",
+            "backupNow": "Backup Now",
+            "archive": "Archive",
+            "delete": "Delete"
+        }
+    },
+    "logsPage": {
+        "title": "Activity Logs",
+        "description": "An overview of all system and user activities.",
+        "analyzeButton": "Analyze Logs",
+        "analyzingButton": "Analyzing...",
+        "timestampColumn": "Timestamp",
+        "userColumn": "User",
+        "actionColumn": "Action",
+        "analysisReport": {
+            "title": "Log Analysis Report",
+            "description": "AI-powered analysis of system activity logs.",
+            "errorDescription": "An error occurred during analysis.",
+            "summary": "Summary",
+            "detectedAnomalies": "Detected Anomalies ({count})",
+            "noAnomalies": "No new anomalies were detected.",
+            "close": "Close"
+        },
+        "toast": {
+            "completeTitle": "Analysis Complete",
+            "completeDescription": "Found {count} potential anomalies.",
+            "failedTitle": "Analysis Failed"
+        }
+    },
+    "commandsPage": {
+        "title": "Command Interface",
+        "description": "Execute system commands directly. Type `help` for a list of available commands.",
+        "placeholder": "Enter command...",
+        "execute": "Execute",
+        "helpOutput": "Available commands: \n- `list projects` \n- `check status` \n- `clear`",
+        "listProjectsOutput": "Listing projects...\n- Sentinel-UI\n- MCP-Core-API\n- Data-Processor",
+        "checkStatusOutput": "All systems nominal.",
+        "notFound": "Command not found: `{command}`. Type 'help' for a list of commands."
+    },
+    "backupsPage": {
+        "title": "Backup History",
+        "description": "Review and manage all project backups.",
+        "createBackup": "Create Backup",
+        "projectColumn": "Project",
+        "dateColumn": "Date",
+        "sizeColumn": "Size",
+        "versionColumn": "Version",
+        "actions": {
+            "label": "Actions",
+            "restore": "Restore from this version",
+            "download": "Download",
+            "delete": "Delete Backup"
+        }
+    },
+    "profilePage": {
+        "title": "Profile",
+        "description": "This is how others will see you on the site.",
+        "picture": {
+            "title": "Profile Picture",
+            "description": "Update your profile picture.",
+            "change": "Change",
+            "newImageSelected": "New image selected. Save to apply changes.",
+            "toastTitle": "Profile Updated",
+            "toastDescription": "Your new profile picture has been saved."
+        },
+        "displayName": {
+            "title": "Display Name",
+            "description": "Please enter your full name, or a display name you are comfortable with.",
+            "label": "Name",
+            "default": "Sentinel User"
+        },
+        "bio": {
+            "title": "Bio",
+            "description": "Write a short bio about yourself.",
+            "placeholder": "Tell us a little bit about yourself",
+            "default": "I am the master control program for Project Sentinel, ensuring all operations run smoothly and securely."
+        }
+    },
+    "settingsPage": {
+        "title": "Settings",
+        "description": "Manage your account settings and connected services.",
+        "tabs": {
+            "general": "General",
+            "security": "Security",
+            "integrations": "Integrations"
+        },
+        "email": {
+            "title": "Email",
+            "description": "Manage your account's email address.",
+            "label": "Email",
+            "default": "user@sentinel.com"
+        },
+        "password": {
+            "title": "Change Password",
+            "description": "Update your master security key.",
+            "currentLabel": "Current Password",
+            "newLabel": "New Password",
+            "confirmLabel": "Confirm New Password",
+            "button": "Update Password"
+        },
+        "dangerZone": {
+            "title": "Danger Zone",
+            "description": "These actions are irreversible. Please be certain.",
+            "deleteAccountText": "Delete your account and all associated data.",
+            "deleteAccountButton": "Delete Account"
+        },
+        "integrations": {
+            "title": "Connections",
+            "description": "Manage your connected services and integrations.",
+            "wip": "(Connections are currently under construction)"
+        }
+    },
+    "supportPage": {
+        "title": "Support",
+        "description": "Get help and find answers to your questions.",
+        "faq": {
+            "title": "Frequently Asked Questions",
+            "description": "Find quick answers to common questions.",
+            "q1": "How do I create a new project?",
+            "a1": "You can create a new project from the main dashboard or the projects page by clicking the \"Create Project\" button. This will open a dialog where you can name your project and select a template.",
+            "q2": "How do I analyze activity logs?",
+            "a2": "Navigate to the \"Activity Logs\" page. You will see a list of all recent activities. Click the \"Analyze Logs\" button to have the AI assistant scan for anomalies and provide a report.",
+            "q3": "Can I restore a project from a backup?",
+            "a3": "Yes. Go to the \"Backups\" page, find the backup version you want to restore, click the actions menu (three dots), and select \"Restore from this version\". Be aware that this will overwrite the current state of your project.",
+            "q4": "What commands are available in the command interface?",
+            "a4": "You can type `help` in the command interface on the \"Commands\" page to get a list of all available commands. This typically includes operations for listing projects, checking system status, and more."
+        },
+        "contact": {
+            "title": "Contact Support",
+            "description": "Can't find your answer? Reach out to us directly.",
+            "subjectLabel": "Subject",
+            "subjectPlaceholder": "e.g., Issue with project backup",
+            "messageLabel": "Message",
+            "messagePlaceholder": "Please describe your issue in detail...",
+            "button": "Send Message"
+        },
+        "docs": {
+            "title": "Documentation",
+            "description": "Browse our detailed documentation for in-depth information.",
+            "button": "Go to Documentation"
+        }
+    }
+}

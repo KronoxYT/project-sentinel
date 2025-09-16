@@ -21,88 +21,93 @@ import { Button } from '@/components/ui/button';
 import { CreateProjectDialog } from '@/components/create-project-dialog';
 import { TimeAgo } from '@/components/ui/time-ago';
 import { format } from 'date-fns';
+import { Locale } from '@/i18n-config';
+import { getDictionary } from '@/lib/get-dictionary';
 
-export default function Dashboard() {
+export default async function Dashboard({ params: { lang } }: { params: { lang: Locale }}) {
   const anomaliesCount = activityLogs.filter(log => log.isAnomaly).length;
   const recentProjects = projects.slice(0, 5);
+  const dictionary = await getDictionary(lang);
+  const t = dictionary.dashboard;
+  const common = dictionary.common;
 
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.totalProjects}</CardTitle>
             <FolderKanban className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{projects.length}</div>
-            <p className="text-xs text-muted-foreground">+2 since last month</p>
+            <p className="text-xs text-muted-foreground">{t.projectsSinceLastMonth}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Repositories</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.activeRepositories}</CardTitle>
             <GitBranch className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{projects.filter(p => p.status === 'Active').length}</div>
-            <p className="text-xs text-muted-foreground">Synced with GitHub</p>
+            <p className="text-xs text-muted-foreground">{t.syncedWithGitHub}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Anomalies Detected</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.anomaliesDetected}</CardTitle>
             <Bot className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-accent">{anomaliesCount}</div>
-            <p className="text-xs text-muted-foreground">In the last 24 hours</p>
+            <p className="text-xs text-muted-foreground">{t.inLast24h}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Sessions</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.activeSessions}</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">1</div>
-            <p className="text-xs text-muted-foreground">From 1 authorized device</p>
+            <p className="text-xs text-muted-foreground">{t.fromAuthorizedDevice}</p>
           </CardContent>
         </Card>
       </div>
       <Card>
         <CardHeader className="flex flex-row items-center">
             <div className="grid gap-2">
-                <CardTitle>Projects</CardTitle>
+                <CardTitle>{t.projectsTitle}</CardTitle>
                 <CardDescription>
-                    Manage your projects and their configurations.
+                    {t.projectsDescription}
                 </CardDescription>
             </div>
             <div className="ml-auto flex items-center gap-2">
-                <Link href="/dashboard/projects">
+                <Link href={`/${lang}/dashboard/projects`}>
                     <Button
                         size="sm"
                         variant="outline"
                         className="h-7 gap-1"
                     >
                         <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                            View All
+                            {common.viewAll}
                         </span>
                         <ArrowUpRight className="h-4 w-4" />
                     </Button>
                 </Link>
-                <CreateProjectDialog />
+                <CreateProjectDialog dictionary={dictionary} />
             </div>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Project Name</TableHead>
-                <TableHead className="hidden md:table-cell">Template</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="hidden md:table-cell">Last Backup</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>{t.projectName}</TableHead>
+                <TableHead className="hidden md:table-cell">{t.template}</TableHead>
+                <TableHead>{common.status}</TableHead>
+                <TableHead className="hidden md:table-cell">{t.lastBackup}</TableHead>
+                <TableHead className="text-right">{common.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -120,12 +125,12 @@ export default function Dashboard() {
                       {project.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className="hidden md:table-cell" title={format(project.lastBackup, 'PPP p')}>
+                  <TableCell className="hidden md:table-cell">
                     <TimeAgo date={project.lastBackup} />
                   </TableCell>
                   <TableCell className="text-right">
                     <Button variant="outline" size="sm">
-                      Manage
+                      {t.manageButton}
                     </Button>
                   </TableCell>
                 </TableRow>

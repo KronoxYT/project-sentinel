@@ -22,10 +22,12 @@ import {
 import { PlusCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
+import type { getDictionary } from '@/lib/get-dictionary';
 
-export function CreateProjectDialog() {
+export function CreateProjectDialog({ dictionary }: { dictionary: Awaited<ReturnType<typeof getDictionary>> }) {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
+  const t = dictionary.createProjectDialog;
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,8 +35,8 @@ export function CreateProjectDialog() {
     const projectName = formData.get('project-name');
 
     toast({
-      title: 'Project Creation Initialized',
-      description: `Your new project "${projectName}" is being created.`,
+      title: t.toastTitle,
+      description: t.toastDescription.replace('{projectName}', projectName as string),
     });
     setOpen(false);
   };
@@ -45,50 +47,50 @@ export function CreateProjectDialog() {
         <Button size="sm" className="h-7 gap-1">
           <PlusCircle className="h-3.5 w-3.5" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            Create Project
+            {t.buttonShort}
           </span>
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>Create New Project</DialogTitle>
+            <DialogTitle>{t.title}</DialogTitle>
             <DialogDescription>
-              Create a new project from a pre-defined template.
+              {t.description}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="project-name" className="text-right">
-                Project Name
+                {t.projectNameLabel}
               </Label>
               <Input
                 id="project-name"
                 name="project-name"
-                defaultValue="New-Awesome-Project"
+                defaultValue={t.projectNameDefault}
                 className="col-span-3"
                 required
               />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="template" className="text-right">
-                Template
+                {t.templateLabel}
               </Label>
               <Select defaultValue="react">
                 <SelectTrigger id="template" className="col-span-3">
-                  <SelectValue placeholder="Select a template" />
+                  <SelectValue placeholder={t.templatePlaceholder} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="react">React (Vite + TS)</SelectItem>
-                  <SelectItem value="node">Node.js (Express + TS)</SelectItem>
-                  <SelectItem value="python">Python (FastAPI)</SelectItem>
-                  <SelectItem value="other">Other (Empty)</SelectItem>
+                  <SelectItem value="react">{t.templates.react}</SelectItem>
+                  <SelectItem value="node">{t.templates.node}</SelectItem>
+                  <SelectItem value="python">{t.templates.python}</SelectItem>
+                  <SelectItem value="other">{t.templates.other}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
           <DialogFooter>
-            <Button type="submit">Create Project</Button>
+            <Button type="submit">{t.button}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
