@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, FolderKanban, HardDrive, Home, LineChart, Package, Package2, Settings, ShieldCheck, ShoppingCart, Users, Terminal, FileText, Bot } from 'lucide-react';
+import { Bell, FolderKanban, HardDrive, Home, LineChart, Package, Package2, Settings, ShieldCheck, ShoppingCart, Users, Terminal, FileText, Bot, LifeBuoy } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Badge } from './ui/badge';
@@ -14,7 +14,8 @@ const navItems = [
 ];
 
 const bottomNavItems = [
-    { href: '/settings', icon: Settings, label: 'Settings' },
+    { href: '/support', icon: LifeBuoy, label: 'Support' },
+    { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
 ];
 
 export function SidebarNav({ showHeader = true }: { showHeader?: boolean }) {
