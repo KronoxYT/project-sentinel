@@ -5,9 +5,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ShieldCheck } from 'lucide-react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const handleLogin = () => {
+    // In a real application, you'd have authentication logic here.
+    // For this prototype, we'll just navigate to the dashboard.
+    router.push('/dashboard');
+  };
+
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="text-center">
@@ -18,17 +26,17 @@ export default function LoginPage() {
         <CardDescription>Enter your master key to access the MCP</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="master-key">Master Security Key</Label>
-            <Input id="master-key" type="password" placeholder="••••••••••••" required />
-          </div>
-          <Link href="/dashboard" className="w-full">
-            <Button className="w-full" >
+        <form onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="master-key">Master Security Key</Label>
+              <Input id="master-key" type="password" placeholder="••••••••••••" required />
+            </div>
+            <Button type="submit" className="w-full">
               Authenticate
             </Button>
-          </Link>
-        </div>
+          </div>
+        </form>
         <p className="mt-4 text-center text-xs text-muted-foreground">
           All activities are logged and monitored.
         </p>

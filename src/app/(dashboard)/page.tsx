@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { activityLogs, projects } from '@/lib/data';
-import { ArrowUpRight, Bot, FolderKanban, GitBranch } from 'lucide-react';
+import { ArrowUpRight, Bot, FolderKanban, GitBranch, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { CreateProjectDialog } from '@/components/create-project-dialog';
