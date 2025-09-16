@@ -18,6 +18,16 @@ export type ActivityLog = {
   isAnomaly?: boolean;
 };
 
+export type Backup = {
+  id: string;
+  projectId: string;
+  projectName: string;
+  timestamp: Date;
+  status: 'Completed' | 'In Progress' | 'Failed';
+  size: string;
+  version: string;
+};
+
 export const projects: Project[] = [
   {
     id: 'proj-001',
@@ -115,5 +125,53 @@ export const activityLogs: ActivityLog[] = [
     details: 'Attempted to run `rm -rf /` on `Data-Processor`',
     status: 'Failure',
     isAnomaly: true,
+  },
+];
+
+export const backups: Backup[] = [
+  {
+    id: 'bkp-001',
+    projectId: 'proj-001',
+    projectName: 'Sentinel-UI',
+    timestamp: new Date('2024-07-20T10:00:00Z'),
+    status: 'Completed',
+    size: '256 MB',
+    version: 'v1.2.0',
+  },
+  {
+    id: 'bkp-002',
+    projectId: 'proj-002',
+    projectName: 'MCP-Core-API',
+    timestamp: new Date('2024-07-21T11:30:00Z'),
+    status: 'Completed',
+    size: '1.2 GB',
+    version: 'v2.5.1',
+  },
+  {
+    id: 'bkp-003',
+    projectId: 'proj-001',
+    projectName: 'Sentinel-UI',
+    timestamp: new Date('2024-07-19T10:00:00Z'),
+    status: 'Completed',
+    size: '250 MB',
+    version: 'v1.1.0',
+  },
+  {
+    id: 'bkp-004',
+    projectId: 'proj-003',
+    projectName: 'Data-Processor',
+    timestamp: new Date('2024-07-21T14:00:00Z'),
+    status: 'In Progress',
+    size: '500 MB',
+    version: 'v1.0.0',
+  },
+  {
+    id: 'bkp-005',
+    projectId: 'proj-002',
+    projectName: 'MCP-Core-API',
+    timestamp: new Date('2024-07-20T11:30:00Z'),
+    status: 'Failed',
+    size: '1.1 GB',
+    version: 'v2.5.0',
   },
 ];
