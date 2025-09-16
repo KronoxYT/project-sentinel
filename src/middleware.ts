@@ -55,6 +55,12 @@ export function middleware(request: NextRequest) {
       )
     )
   }
+
+  // If the request is for a locale root, redirect to the login page for that locale
+  const isLocaleRoot = i18n.locales.some((locale) => pathname === `/${locale}`);
+  if (isLocaleRoot) {
+    return NextResponse.redirect(new URL(`${pathname}/login`, request.url));
+  }
 }
 
 export const config = {
