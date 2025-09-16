@@ -1,11 +1,12 @@
 'use client';
 
-import { FileText, HardDrive, Home, LifeBuoy, ShieldCheck, Terminal, FolderKanban } from 'lucide-react';
+import { FileText, HardDrive, Home, LifeBuoy, ShieldCheck, Terminal, FolderKanban, Settings } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Badge } from './ui/badge';
 import type { getDictionary } from '@/lib/get-dictionary';
-import { Settings } from 'lucide-react';
+import { activityLogs } from '@/lib/data';
+
 
 export function SidebarNav({ showHeader = true, dictionary }: { showHeader?: boolean, dictionary: Awaited<ReturnType<typeof getDictionary>> }) {
   const pathname = usePathname();
@@ -13,10 +14,12 @@ export function SidebarNav({ showHeader = true, dictionary }: { showHeader?: boo
 
   const t = dictionary.sidebar;
 
+  const anomaliesCount = activityLogs.filter(log => log.isAnomaly).length;
+
   const navItems = [
       { href: `/${lang}/dashboard`, icon: Home, label: dictionary.common.overview },
       { href: `/${lang}/dashboard/projects`, icon: FolderKanban, label: t.projects },
-      { href: `/${lang}/dashboard/logs`, icon: FileText, label: t.activityLogs },
+      { href: `/${lang}/dashboard/logs`, icon: FileText, label: t.activityLogs, badge: anomaliesCount },
       { href: `/${lang}/dashboard/commands`, icon: Terminal, label: t.commands },
       { href: `/${lang}/dashboard/backups`, icon: HardDrive, label: t.backups },
   ];
@@ -56,8 +59,8 @@ export function SidebarNav({ showHeader = true, dictionary }: { showHeader?: boo
                 >
                     <item.icon className="h-4 w-4" />
                     {item.label}
-                    {item.label === t.activityLogs && (
-                        <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">2</Badge>
+                    {item.badge && item.badge > 0 && (
+                        <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">{item.badge}</Badge>
                     )}
                 </Link>
             ))}
