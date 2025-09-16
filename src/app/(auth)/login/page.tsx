@@ -22,7 +22,7 @@ export default function LoginPage() {
         <div className="mb-4 flex justify-center">
           <ShieldCheck className="h-12 w-12 text-primary" />
         </div>
-        <CardTitle className="text-2xl font-headline">Project Sentinel</CardTitle>
+        <CardTitle>Project Sentinel</CardTitle>
         <CardDescription>Enter your master key to access the MCP</CardDescription>
       </CardHeader>
       <CardContent>
